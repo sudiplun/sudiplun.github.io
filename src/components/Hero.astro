@@ -1,0 +1,68 @@
+---
+interface Props {
+  personal: {
+    name: string;
+    handle: string;
+    location: string;
+    role: string;
+    headline: string;
+    email: string;
+  };
+  environment: Array<{
+    label: string;
+    value: string;
+    highlight?: boolean;
+  }>;
+}
+
+const { personal, environment } = Astro.props;
+---
+
+<section aria-labelledby="hero-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+  <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+    <div class="flex items-center gap-gutter-sm flex-wrap">
+      <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm">
+        <span>{personal.location}</span>
+      </span>
+      <span class="font-mono text-mono-sm text-light-outline dark:text-dark-outline">{personal.role}</span>
+    </div>
+
+    <div class="flex flex-col gap-gutter-md">
+      <h1 id="hero-heading" class="font-display text-display-lg-mobile sm:text-display-lg text-balance">
+        <span class="text-light-primary dark:text-dark-primary">{personal.name}</span>
+        <span class="text-accent">{personal.handle}</span>
+      </h1>
+      <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+        {personal.headline}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+      <a href="#contact" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary cursor-pointer">
+        <span>Get in touch</span>
+      </a>
+
+      <a href="#who-i-am" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary cursor-pointer">
+        <span>Read my story</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Environment Spec Card -->
+  <div class="lg:col-span-5 w-full">
+    <article class="p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+        <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Software & Hardware</h2>
+        <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">env.conf</span>
+      </header>
+      <dl class="grid grid-cols-1 gap-gutter-sm font-mono text-mono-md">
+        {environment.map((item) => (
+          <div class="flex items-baseline justify-between gap-gutter-md">
+            <dt class="text-light-outline dark:text-dark-outline">{item.label}</dt>
+            <dd class={`text-right ${item.highlight ? 'text-light-primary dark:text-dark-primary' : 'text-light-on-surface dark:text-dark-on-surface'}`}>{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </article>
+  </div>
+</section>

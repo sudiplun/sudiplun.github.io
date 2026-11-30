@@ -1,0 +1,72 @@
+---
+interface Social {
+  name: string;
+  handle: string;
+  url: string;
+  icon: string;
+  description: string;
+}
+
+interface ContactConfig {
+  tag?: string;
+  title?: string;
+  subtitle?: string;
+}
+
+interface Props {
+  email: string;
+  socials: Social[];
+  contact?: ContactConfig;
+}
+
+const {
+  email,
+  socials,
+  contact = {
+    tag: "## Get in touch",
+    title: "My DMs are always open",
+    subtitle: "If you want to make sure I don't miss your message, hit me up via email."
+  }
+} = Astro.props;
+---
+
+<section aria-labelledby="contact-heading" class="flex flex-col gap-gutter-lg">
+  <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">{contact.tag}</span>
+      <h2 id="contact-heading" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">{contact.title}</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        {contact.subtitle}
+      </p>
+    </div>
+
+    <!-- Email CTA & Copy button -->
+    <div class="flex items-center gap-gutter-sm">
+      <a href={`mailto:${email}`} class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-mono-md hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+        <span>{email}</span>
+      </a>
+      <button id="copy-email-btn" data-email={email} type="button" aria-label="Copy email address" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary cursor-pointer">
+        <span id="copy-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+    {socials.map((social) => (
+      <a href={social.url} target="_blank" rel="noopener noreferrer" class="h-full group p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">{social.icon}</span>
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">{social.name}</h3>
+          </div>
+          <span class="material-symbols-outlined text-title-md text-light-outline dark:text-dark-outline group-hover:text-light-primary dark:group-hover:text-dark-primary" aria-hidden="true">north_east</span>
+        </header>
+        <div>
+          <p class="font-mono text-mono-md text-light-secondary dark:text-dark-secondary">{social.handle}</p>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs">{social.description}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

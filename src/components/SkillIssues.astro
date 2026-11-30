@@ -1,0 +1,79 @@
+---
+interface Tool {
+  name: string;
+  description: string;
+}
+
+interface Tier {
+  tier: string;
+  name: string;
+  badge: string;
+  tools: Tool[];
+}
+
+interface Props {
+  tiers: Tier[];
+}
+
+const { tiers } = Astro.props;
+
+const getBadgeClasses = (tier: string) => {
+  switch (tier) {
+    case 'S':
+      return 'bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-semibold';
+    case 'A':
+      return 'bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container';
+    case 'B':
+      return 'bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant';
+    case 'F':
+      return 'bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold shadow-[0_0_12px_rgba(245,158,11,0.25)]';
+    default:
+      return 'bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface';
+  }
+};
+---
+
+<section aria-labelledby="skills-heading" class="flex flex-col gap-gutter-lg">
+  <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">## Tier List</span>
+      <h2 id="skills-heading" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Skills</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        Honest tooling ratings based on personal daily use.
+      </p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter skill tiers">
+      <button type="button" data-tier-filter="all" class="tier-tab px-gutter-md py-gutter-xs rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-mono-sm cursor-pointer">All</button>
+      {tiers.map((t) => (
+        <button type="button" data-tier-filter={t.tier} class="tier-tab px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm cursor-pointer hover:border-light-primary dark:hover:border-dark-primary transition-colors">
+          {t.name}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+    {tiers.map((t) => (
+      <article data-tier={t.tier} class="tier-card h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <span role="status" class={`inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm ${getBadgeClasses(t.tier)}`}>
+            <span>{t.name}</span>
+          </span>
+          <span class="font-mono text-mono-sm text-light-outline dark:text-dark-outline">
+            {t.tools.length} {t.tools.length === 1 ? 'tool' : 'tools'}
+          </span>
+        </header>
+        <dl class={`grid gap-gutter-md ${t.tools.length > 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}>
+          {t.tools.map((tool) => (
+            <div class="flex flex-col gap-gutter-xs">
+              <dt class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">{tool.name}</dt>
+              <dd class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">{tool.description}</dd>
+            </div>
+          ))}
+        </dl>
+      </article>
+    ))}
+  </div>
+</section>

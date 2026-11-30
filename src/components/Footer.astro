@@ -1,0 +1,15 @@
+---
+interface Props {
+  handle?: string;
+}
+
+const { handle = "sudip" } = Astro.props;
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+  <div class="max-w-5xl mx-auto px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-md">
+    <span class="font-mono text-mono-sm text-light-outline dark:text-dark-outline">© {currentYear} {handle}</span>
+    <a href="#top" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">Back to top ↑</a>
+  </div>
+</footer>

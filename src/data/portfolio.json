@@ -1,0 +1,122 @@
+{
+  "personal": {
+    "name": "Sudip",
+    "handle": "Lun",
+    "prompt": "sudip@lun:~ $",
+    "location": "Nepal · UTC+5:45",
+    "role": "DevOps Engineer",
+    "headline": "I'm Sudip, a Nepal-based DevOps engineer focused on automating infrastructure and building efficient CI/CD pipelines.",
+    "email": "contact@sudipshrestha24.com.np"
+  },
+  "environment": [
+    { "label": "OS", "value": "Omarchy" },
+    { "label": "Editor", "value": "Neovim" },
+    { "label": "Terminal", "value": "tmux" },
+    { "label": "Browser", "value": "ladybird" },
+    { "label": "Written", "value": "YAML", "highlight": true }
+  ],
+  "stats": {
+    "origin": {
+      "badge": "whoami.yml",
+      "title": "Nepal",
+      "subtitle": "Bagmati · Asian"
+    },
+    "languages": {
+      "written": "Written: YAML",
+      "spoken": "Nepali, English"
+    },
+    "programming": "Natural language",
+    "hobbies": [
+      "Automation",
+      "Configuration systems",
+      "Reading",
+      "Human Civilization"
+    ]
+  },
+"story": [
+  {
+    "period": "2026 – present",
+    "title": "DevOps Freelance",
+  "description": "Provision infrastructure, cut cloud costs, and automate CI/CD with GitHub Actions."
+  },
+  {
+    "period": "2025 – 2026",
+    "title": "IT support at Datahub Nepal",
+  "description": "Handled helpdesk tickets and user issues while monitoring 200+ Linux and Windows hosts."
+  },
+  {
+    "period": "2023 – 2024",
+    "title": "Down the Linux rabbit hole",
+    "description": "Started using Linux and quickly found out Arch Linux is amazing btw. It's still my daily driver, and it led to deep work on networking, disk encryption, and performance tuning."
+    ,"older": true
+  }
+],
+  "skillTiers": [
+    {
+      "tier": "S",
+      "name": "S · Based",
+      "badge": "badge-success",
+      "tools": [
+        { "name": "Linux", "description": "Typed or pasted directly into a shell command-line." },
+        { "name": "Vim", "description": "Greatest editor btw..!" }
+      ]
+    },
+    {
+      "tier": "A",
+      "name": "A · Good",
+      "badge": "badge-status",
+      "tools": [
+        { "name": "Docker", "description": "Well, it worked on my machine." },
+        { "name": "Jenkins", "description": "Jobs for automated build, test, and deploy pipelines." },
+        { "name": "Nginx", "description": "It's Engine X." },
+        { "name": "Ansible", "description": "Can't we automate this one?" }
+      ]
+    },
+    {
+      "tier": "B",
+      "name": "B · Mid",
+      "badge": "badge-warning",
+      "tools": [
+        { "name": "Terraform", "description": "\"INFRASTRUCTURE AS CODE\" one more time." },
+        { "name": "Neovim", "description": "Everytime." },
+        { "name": "Kubernetes", "description": "Alright, you don't like me and I don't like you, but let's do this." }
+      ]
+    },
+    {
+      "tier": "F",
+      "name": "F · Skill Issues",
+      "badge": "badge-error",
+      "tools": [
+        { "name": "Go", "description": "Popular tooling language. Still learning the ropes." }
+      ]
+    }
+  ],
+  "contact": {
+    "tag": "## Get in touch",
+    "title": "My DMs are always open",
+    "subtitle": "If you want to make sure I don't miss your message, hit me up via email."
+  },
+  "socials": [
+    {
+      "name": "GitHub",
+      "handle": "@sudiplun",
+      "url": "https://github.com/sudiplun",
+      "icon": "code",
+      "description": "Puts my works and automation configs here."
+    },
+    {
+      "name": "LinkedIn",
+      "handle": "@sudiplun",
+      "url": "https://linkedin.com/in/sudiplun",
+      "icon": "work",
+      "description": "I do post here when I got updates to share."
+    },
+    {
+      "name": "X / Twitter",
+      "handle": "@sudiplun",
+      "url": "https://x.com/sudiplun",
+      "icon": "alternate_email",
+      "description": "Thoughts, takes, and whatever else comes to mind."
+    }
+  ]
+}

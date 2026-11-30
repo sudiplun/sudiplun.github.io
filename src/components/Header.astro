@@ -1,0 +1,22 @@
+---
+interface Props {
+  prompt?: string;
+}
+
+const { prompt = "sudip@arch:~ $" } = Astro.props;
+---
+
+<header class="sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur-md">
+  <div class="max-w-5xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+    <a href="#top" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+      <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary">{prompt.split(':')[0]}</span>
+      <span class="font-mono text-mono-md text-light-outline dark:text-dark-outline">:{prompt.split(':')[1] || '~ $'}</span>
+    </a>
+    <nav aria-label="Primary navigation" class="flex items-center gap-gutter-md sm:gap-gutter-xl">
+      <a href="#who-i-am" class="font-label text-label-md sm:text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">Who I Am</a>
+      <a href="#story" class="font-label text-label-md sm:text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">My Story</a>
+      <a href="#skill-issues" class="font-label text-label-md sm:text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">Skills</a>
+      <a href="#contact" class="font-label text-label-md sm:text-label-lg text-light-primary dark:text-dark-primary hover:opacity-80 transition-opacity duration-state-change ease-state-change">Get in touch</a>
+    </nav>
+  </div>
+</header>

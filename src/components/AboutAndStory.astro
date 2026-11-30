@@ -1,0 +1,139 @@
+---
+interface OriginStat {
+  badge: string;
+  title: string;
+  subtitle: string;
+}
+
+interface LanguagesStat {
+  written: string;
+  spoken: string;
+}
+
+interface StatsData {
+  origin: OriginStat;
+  languages: LanguagesStat;
+  programming: string;
+  hobbies: string[];
+}
+
+interface StoryItem {
+  period: string;
+  title: string;
+  description: string;
+  older?: boolean;
+}
+
+interface Props {
+  stats: StatsData;
+  story: StoryItem[];
+}
+
+const { stats, story } = Astro.props;
+const currentStory = story.filter((s) => !s.older);
+const olderStory = story.filter((s) => s.older);
+---
+
+<section aria-labelledby="docs-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+  <!-- Who I Am (Left Column) -->
+  <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+    <div class="flex flex-col gap-gutter-sm">
+      <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary"># Documentation</span>
+      <h2 id="docs-heading" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Who I Am</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+        A single title doesn't really describe the whole picture, and a full-blown lecture on myself would be highly redundant and inefficient, so here's a list of stats.
+      </p>
+    </div>
+
+    <!-- Basic Stats Bento Tiles (Exact 6-column bento grid from Stitch) -->
+    <div class="grid grid-cols-1 sm:grid-cols-6 gap-gutter-md">
+      <!-- Origin Tile (col-span-3) -->
+      <article class="sm:col-span-3 p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-light-outline dark:text-dark-outline">Origin</span>
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">{stats.origin.badge}</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">{stats.origin.title}</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">{stats.origin.subtitle}</p>
+        </div>
+      </article>
+
+      <!-- Languages Tile (col-span-3) -->
+      <article class="sm:col-span-3 p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-md text-light-outline dark:text-dark-outline">Languages</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm">{stats.languages.written}</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-outline dark:text-dark-outline">Spoken</span>
+          <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">{stats.languages.spoken}</p>
+        </div>
+      </article>
+
+      <!-- Programming Tile (col-span-2) -->
+      <article class="sm:col-span-2 p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+        <span class="font-label text-label-md text-light-outline dark:text-dark-outline">Programming</span>
+        <p class="font-mono text-mono-md text-accent">{stats.programming}</p>
+      </article>
+
+      <!-- Hobbies Tile (col-span-4) -->
+      <article class="sm:col-span-4 p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+        <span class="font-label text-label-md text-light-outline dark:text-dark-outline">Hobbies</span>
+        <div class="flex flex-wrap gap-gutter-sm">
+          {stats.hobbies.map((hobby) => (
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">
+              {hobby}
+            </span>
+          ))}
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- My Story Timeline (Right Column) -->
+  <div id="story" class="lg:col-span-5 flex flex-col gap-gutter-lg">
+    <div class="flex flex-col gap-gutter-sm">
+      <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">## Changelog</span>
+      <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">My Story</h2>
+    </div>
+
+    <div class="flex flex-col gap-gutter-md">
+      {currentStory.map((item) => (
+        <article class="p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">{item.period}</span>
+          <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">{item.title}</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            {item.description}
+          </p>
+        </article>
+      ))}
+
+      {olderStory.length > 0 && (
+        <div id="story-older" class="hidden flex-col gap-gutter-md">
+          {olderStory.map((item) => (
+            <article class="p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-sm tabular-nums text-light-outline dark:text-dark-outline">{item.period}</span>
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">{item.title}</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                {item.description}
+              </p>
+            </article>
+          ))}
+        </div>
+      )}
+
+      {olderStory.length > 0 && (
+        <button
+          id="toggle-story-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="story-older"
+          class="self-start inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary cursor-pointer"
+        >
+          <span id="toggle-story-label">Show earlier entries ({olderStory.length})</span>
+        </button>
+      )}
+    </div>
+  </div>
+</section>
